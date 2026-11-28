@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Cliente;
+use App\Models\Empleado;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class VentaFactory extends Factory
@@ -15,8 +17,8 @@ class VentaFactory extends Factory
             'ven_fecha' => $this->faker->date(),
             'ven_hora' => $this->faker->time(),
             'ven_forma_pago' => $this->faker->randomElement(['Efectivo', 'Tarjeta de Crédito', 'Transferencia']),
-            'ven_id_ciente' => 1,
-            'ven_id_empleado' => 1,
+            'ven_id_cliente' => Cliente::factory(),
+            'ven_id_empleado' => Empleado::factory(),
             'ven_subtotal' => $subtotal,
             'ven_iva' => $iva,
             'ven_total' => $subtotal + $iva,

@@ -3,11 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\Cliente;
-use App\Models\Empleado;
-use App\Models\Proveedor;
-use App\Models\Producto;
-use App\Models\Venta;
 use App\Models\DetalleVenta;
+use App\Models\Empleado;
+use App\Models\Producto;
+use App\Models\Proveedor;
+use App\Models\Venta;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         // 3. Crear 10 Ventas
         foreach (range(1, 10) as $i) {
             Venta::factory()->create([
-                'ven_id_ciente' => $clienteIds->random(),
+                'ven_id_cliente' => $clienteIds->random(),
                 'ven_id_empleado' => $empleadoIds->random(),
             ]);
         }
