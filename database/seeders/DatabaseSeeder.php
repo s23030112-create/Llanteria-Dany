@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(RolePermissionSeeder::class);
         // 1. Crear Clientes, Empleados y Proveedores
         Cliente::factory(10)->create();
         Empleado::factory(5)->create();
