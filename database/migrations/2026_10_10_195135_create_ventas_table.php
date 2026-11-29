@@ -17,7 +17,7 @@ return new class extends Migration
             $table->time('ven_hora');
             $table->string('ven_forma_pago', 30);
 
-            $table->foreignId('ven_id_ciente')->constrained('clientes', 'cli_id_cliente')->onDelete('cascade');
+            $table->foreignId('ven_id_cliente')->constrained('clientes', 'cli_id_cliente')->onDelete('cascade');
             $table->foreignId('ven_id_empleado')->constrained('empleados', 'emp_id_empleado')->onDelete('cascade');
 
             $table->double('ven_subtotal');

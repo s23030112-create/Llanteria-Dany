@@ -23,7 +23,6 @@ class UserRoleController extends Controller implements HasMiddleware
             'role' => 'required|string|exists:roles,name',
         ]);
 
-        // Reemplaza el rol anterior por el nuevo rol enviado
         $user->syncRoles([$request->role]);
 
         return response()->json([
